@@ -1,4 +1,4 @@
-[[Home](https://claude.ai/chat/Home)](Home) › Multiloader Registry › **Overview**
+[Home](Home) › Multiloader Registry › **Overview**
 
 # Multiloader Registry — Overview
 
@@ -14,7 +14,7 @@ MadnessCore splits every Minecraft registry into three pieces:
 2. **The per-loader implementation** (`FabricRegistryHelper` / `NeoForgeRegistryHelper`, and their fluid equivalents) — lives in `fabric`/`neoforge`, resolves **how** it's registered on each loader.
 3. **Your catalog class** (`ModItems`, `ModBlocks`, ... — the same pattern you'll use for your own content) — lives in `common`, and is where you write your actual content. It never imports anything from `fabric` or `neoforge`.
 
-As an addon/mod developer building on MadnessCore, **you only ever touch point 3.** You never need to open `FabricRegistryHelper` or `NeoForgeRegistryHelper` unless MadnessCore doesn't yet expose the content type you need (see [[What's Not Covered](https://claude.ai/chat/Registry-Not-Covered)](Registry-Not-Covered)).
+As an addon/mod developer building on MadnessCore, **you only ever touch point 3.** You never need to open `FabricRegistryHelper` or `NeoForgeRegistryHelper` unless MadnessCore doesn't yet expose the content type you need (see [What's Not Covered](Registry-Not-Covered)).
 
 ## Core concepts
 
@@ -26,7 +26,7 @@ Every registration method returns a `Supplier<T>`, never `T` directly:
 public static final Supplier<Item> MY_ITEM = ModItems.register("my_item", () -> new Item(new Item.Properties()));
 ```
 
-This is mandatory on NeoForge (the real object doesn't exist until `RegisterEvent` fires) and is followed on Fabric too for consistency, even though the object already exists at call time there. **Never call `.get()` on a registration `Supplier` during the static initialization of another registration class** (it may not be ready yet on NeoForge) — only inside another `Supplier` (lazy), or after the mod's bootstrap has finished. See [[Bootstrap & Load Order](https://claude.ai/chat/Registry-Bootstrap-And-Load-Order)](Registry-Bootstrap-And-Load-Order) for the full explanation.
+This is mandatory on NeoForge (the real object doesn't exist until `RegisterEvent` fires) and is followed on Fabric too for consistency, even though the object already exists at call time there. **Never call `.get()` on a registration `Supplier` during the static initialization of another registration class** (it may not be ready yet on NeoForge) — only inside another `Supplier` (lazy), or after the mod's bootstrap has finished. See [Bootstrap & Load Order](Registry-Bootstrap-And-Load-Order) for the full explanation.
 
 ### `RegistryHelperLoader.INSTANCE` and `FluidRegistryHelper.INSTANCE`
 
@@ -37,7 +37,7 @@ RegistryHelperLoader.INSTANCE.registerItem("my_item", () -> new Item(...));
 FluidRegistryHelper.INSTANCE.registerFluid("my_fluid", properties);
 ```
 
-In practice **don't call these directly** — create your own `MyModItems`, `MyModBlocks`, etc. classes following the same pattern as MadnessCore's `ModItems`/`ModBlocks` (see [[Basic Content](https://claude.ai/chat/Registry-Basic-Content)](Registry-Basic-Content)). It keeps your content catalog readable and organized.
+In practice **don't call these directly** — create your own `MyModItems`, `MyModBlocks`, etc. classes following the same pattern as MadnessCore's `ModItems`/`ModBlocks` (see [Basic Content](Registry-Basic-Content)). It keeps your content catalog readable and organized.
 
 ## IDs and Resource Locations
 
@@ -63,4 +63,4 @@ RegistryHelper.id("myaddon", "item/my_item"); // -> myaddon:item/my_item
 
 ---
 
-Next: [[Basic Content](https://claude.ai/chat/Registry-Basic-Content)](Registry-Basic-Content) — Items, Blocks, Block Entities, Entities.
+Next: [Basic Content](Registry-Basic-Content) — Items, Blocks, Block Entities, Entities.
