@@ -25,8 +25,6 @@ A client-only, 100%-`common` system for adding sub-category strips (bundled tabs
 - **[Customization](Bundled-Tabs-Customization)** — using your own texture for the tab strip.
 - **[Limits & Not Covered](Bundled-Tabs-Limits-And-Not-Covered)** — known API limits (no remove/reorder, no datapack support, no nesting) and what you never need to do yourself.
 
-More sections (Skills API, Slots API, ...) will be added here as they're documented.
-
 ### Dynamic Tab Buttons
 
 A `common`-only system for adding your own dynamic button next to the inventory screen (same area as the Bundled Tabs strip) — the button appears only while some condition of yours is true, and opens whatever you want on click.
@@ -34,3 +32,19 @@ A `common`-only system for adding your own dynamic button next to the inventory 
 - **[Overview](Dynamic-Tab-Buttons-Overview)** — what it's for, core pieces (`DynamicTabButtonSource`, `DynamicTabButtonManager`).
 - **[Usage](Dynamic-Tab-Buttons-Usage)** — implementing a source step by step, using Beyond the Sea's ODM inventory button as a real, working example.
 - **[Known Issues & Limits](Dynamic-Tab-Buttons-Known-Issues)** — read this before relying on per-instance icons or an "active" state: there are real, documented gaps here.
+
+### Slot System
+
+A multiloader (Fabric + NeoForge) system for giving any `LivingEntity` extra equipment slots, defined entirely by datapack and synced automatically between server and client — 100% identical API on both loaders.
+
+- **[Overview](Slot-System-Overview)** — what a slot is, core concepts (`SlotGroup`, `SlotType`, `SlotReference`, `SlotInventory`, `SlotComponent`).
+- **[Creating Slots](Slot-System-Creating-Slots)** — defining groups/slots and entity assignments via datapack JSON, and the vanilla-armor "mirror" mechanism.
+- **[Accessing Slots](Slot-System-Accessing-Slots)** — reading, inserting, removing, and iterating slot contents from your own code.
+- **[Properties & Restrictions](Slot-System-Properties-Restrictions)** — predicates, tag-based validation, dynamic slot size via attributes, attribute modifiers, and `Slottable`.
+- **[Client / Server](Slot-System-Client-Server)** — what runs on each side, when sync happens automatically, and rendering equipped items.
+- **[Networking](Slot-System-Networking)** — the real payloads involved and what's already abstracted for you.
+- **[Fabric / NeoForge](Slot-System-Fabric-NeoForge)** — confirms the public API is identical on both loaders, and what's different only internally.
+- **[Examples](Slot-System-Examples)** — five real, working code examples.
+- **[Known Limitations](Slot-System-Known-Limitations)** — read this before assuming slots can be created/removed at runtime, or relying on per-slot sync.
+
+More sections (Skills API, ...) will be added here as they're documented.
