@@ -10,3 +10,9 @@
 - [Datagen & Client-Side](Registry-Datagen-And-Client-Side)
 - [Bootstrap & Load Order](Registry-Bootstrap-And-Load-Order)
 - [What's Not Covered](Registry-Not-Covered)
+
+**Bundled Tabs API**
+- [Overview](Bundled-Tabs-Overview)
+- [Usage](Bundled-Tabs-Usage)
+- [Customization](Bundled-Tabs-Customization)
+- [Limits & Not Covered](Bundled-Tabs-Limits-And-Not-Covered)

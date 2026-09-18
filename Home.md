@@ -16,4 +16,13 @@ Everything about registering content (items, blocks, fluids, entities, and more)
 - **[Bootstrap & Load Order](Registry-Bootstrap-And-Load-Order)** — how and when your catalog classes actually register their content, and the one asymmetry between Fabric and NeoForge you need to know about.
 - **[What's Not Covered](Registry-Not-Covered)** — a quick-reference table of everything the Registry API deliberately doesn't abstract, and what to do instead.
 
+### Bundled Tabs API
+
+A client-only, 100%-`common` system for adding sub-category strips (bundled tabs) inside a `CreativeModeTab`, yours or another mod's — no server code, no per-loader implementation.
+
+- **[Overview](Bundled-Tabs-Overview)** — what a bundled tab is, core concepts (`BundledTabsAPI`, `BundledTabGroup`, `BundledTab`).
+- **[Usage](Bundled-Tabs-Usage)** — adding a tab to your own creative tab, adding one to another mod's tab, the `displayItems` output parameter, and the "computed once per client session" caveat.
+- **[Customization](Bundled-Tabs-Customization)** — using your own texture for the tab strip.
+- **[Limits & Not Covered](Bundled-Tabs-Limits-And-Not-Covered)** — known API limits (no remove/reorder, no datapack support, no nesting) and what you never need to do yourself.
+
 More sections (Skills API, Slots API, ...) will be added here as they're documented.
