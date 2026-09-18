@@ -26,3 +26,11 @@ A client-only, 100%-`common` system for adding sub-category strips (bundled tabs
 - **[Limits & Not Covered](Bundled-Tabs-Limits-And-Not-Covered)** — known API limits (no remove/reorder, no datapack support, no nesting) and what you never need to do yourself.
 
 More sections (Skills API, Slots API, ...) will be added here as they're documented.
+
+### Dynamic Tab Buttons
+
+A `common`-only system for adding your own dynamic button next to the inventory screen (same area as the Bundled Tabs strip) — the button appears only while some condition of yours is true, and opens whatever you want on click.
+
+- **[Overview](Dynamic-Tab-Buttons-Overview)** — what it's for, core pieces (`DynamicTabButtonSource`, `DynamicTabButtonManager`).
+- **[Usage](Dynamic-Tab-Buttons-Usage)** — implementing a source step by step, using Beyond the Sea's ODM inventory button as a real, working example.
+- **[Known Issues & Limits](Dynamic-Tab-Buttons-Known-Issues)** — read this before relying on per-instance icons or an "active" state: there are real, documented gaps here.

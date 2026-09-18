@@ -16,3 +16,8 @@
 - [Usage](Bundled-Tabs-Usage)
 - [Customization](Bundled-Tabs-Customization)
 - [Limits & Not Covered](Bundled-Tabs-Limits-And-Not-Covered)
+
+**Dynamic Tab Buttons**
+- [Overview](Dynamic-Tab-Buttons-Overview)
+- [Usage](Dynamic-Tab-Buttons-Usage)
+- [Known Issues & Limits](Dynamic-Tab-Buttons-Known-Issues)
