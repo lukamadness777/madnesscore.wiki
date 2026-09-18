@@ -12,7 +12,9 @@ MadnessCore splits every Minecraft registry into three pieces:
 2. **The per-loader implementation** (`FabricRegistryHelper` / `NeoForgeRegistryHelper`, and their fluid equivalents) — lives in `fabric`/`neoforge`, resolves **how** it's registered on each loader.
 3. **Your catalog class** (`ModItems`, `ModBlocks`, ... — the same pattern you'll use for your own content) — lives in `common`, and is where you write your actual content. It never imports anything from `fabric` or `neoforge`.
 As an addon/mod developer building on MadnessCore, **you only ever touch point 3.** You never need to open `FabricRegistryHelper` or `NeoForgeRegistryHelper` unless MadnessCore doesn't yet expose the content type you need (see "What this API does NOT cover" at the end of this page).
-
+ 
+---
+ 
 ### Core concepts
  
 #### The `Supplier<T>` pattern
@@ -59,7 +61,9 @@ To build a standalone `ResourceLocation` (for example, for a texture), use the s
 ```java
 RegistryHelper.id("myaddon", "item/my_item"); // -> myaddon:item/my_item
 ```
-
+ 
+---
+ 
 ### Items
  
 ```java
@@ -92,7 +96,30 @@ public static final Supplier<Item> MY_ITEM = register("my_item", () -> FACTORY
 ```
  
 This keeps the dedicated server from ever trying to load render classes (which don't exist there) without needing mixins or manual side-checks.
-
+ 
+---
+ 
+### Blocks
+ 
+```java
+public static final Supplier<MyBlock> MY_BLOCK = register("my_block", () -> new MyBlock(
+        BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .strength(3.5f)
+                .requiresCorrectToolForDrops()));
+```
+ 
+**The `BlockItem` is not generated automatically.** MadnessCore does not abstract "register a block and its item in one call" — register it explicitly yourself in your items class:
+ 
+```java
+public static final Supplier<Item> MY_BLOCK_ITEM = register("my_block",
+        () -> new BlockItem(MyAddonBlocks.MY_BLOCK.get(), new Item.Properties()));
+```
+ 
+This is intentional: not every block needs a `BlockItem` (e.g. a fluid's `LiquidBlock`, or a purely technical block with no inventory representation), so forcing that coupling would have been exactly the kind of "just in case" abstraction the API's design deliberately avoids.
+ 
+---
+ 
 ### Block Entities
  
 ```java
@@ -104,7 +131,9 @@ public static final Supplier<BlockEntityType<MyBlockEntity>> MY_BLOCK_ENTITY = M
 ```
  
 `validBlocks` is a `Supplier<Block[]>`, not a plain array — this is necessary because on NeoForge the block may not exist yet at the point where the `BlockEntityType` is defined (both are `DeferredRegister`s resolving in parallel). Never capture `MyAddonBlocks.MY_BLOCK.get()` outside the lambda.
-
+ 
+---
+ 
 ### Entities
  
 ```java
@@ -117,7 +146,9 @@ public static final Supplier<EntityType<MyEntity>> MY_ENTITY = ModEntities.regis
 ```
  
 Remember to also register **default attributes** (`DefaultAttributes.add(...)`) and the **client renderer** — neither goes through `RegistryHelper`: default attributes are registered via the `EntityAttributeCreationEvent` (NeoForge) / `FabricDefaultAttributeRegistry` (Fabric) event, and the renderer via `EntityRenderersEvent.RegisterRenderers` (NeoForge) / `EntityRendererRegistry` (Fabric) — both are genuinely loader-specific and MadnessCore doesn't abstract them today (see "What this API does NOT cover").
-
+ 
+---
+ 
 ### Fluids
  
 This is the longest flow because a fluid touches several registries at once, but MadnessCore already resolves everything that *can* be resolved in common code.
@@ -167,7 +198,9 @@ Place your textures at `assets/myaddon/textures/block/my_fluid_still.png` and `m
 #### 5. Tags
  
 Fluid tags (e.g. so tools or mob behavior recognize it) are your responsibility, as datapack content: `data/myaddon/tags/fluid/...json`, same as any other tag in the project (MadnessCore doesn't generate tags for any content type today — see "Tags" below).
-
+ 
+---
+ 
 ### Fluid Types (advanced control)
  
 If your fluid needs something `ModFluidProperties` doesn't expose today (e.g. `canHydrate`, `motionScale`, a custom sound beyond `fillSound`/`emptySound` on `SimpleFlowingFluid.Properties`, or non-standard flow behavior), you have two options:
@@ -175,8 +208,10 @@ If your fluid needs something `ModFluidProperties` doesn't expose today (e.g. `c
 - **Extend `ModFluidProperties`** if it's something reusable across more than one fluid (recommended — keeps the pattern consistent).
 - **Extend `SimpleFlowingFluid`** directly (instead of using it as-is) if you need to override a `FlowingFluid` method that `Properties` doesn't cover — the class is designed for this, see its overridable `protected` methods.
 You don't need to touch `FabricFluidRegistryHelper`/`NeoForgeFluidRegistryHelper` for this: they still handle registration, you're only changing *what* gets registered.
-
-## Mob Effects, Potions, Enchantments, Particles, Attributes, Villagers, Damage Types, Worldgen
+ 
+---
+ 
+### Mob Effects, Potions, Enchantments, Particles, Attributes, Villagers, Damage Types, Worldgen
  
 **MadnessCore does not expose a registration API for any of these today**, because no system in the mod needs them yet. If your addon needs one:
  
