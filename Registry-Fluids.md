@@ -35,7 +35,7 @@ MY_FLUID.block()   // Supplier<LiquidBlock>
 MY_FLUID.bucket()  // Supplier<Item> — null if withBucket = false
 ```
 
-If you don't need a bucket, use `registerFluidNoBucket(namespace, id, properties)` instead.
+If you don't need a bucket, use `registerFluidNoBucket(String id, ModFluidProperties properties)`. To register without a bucket under another namespace, use `registerFluid(namespace, id, properties, false)`.
 
 ## 3. Textures and assets
 
@@ -55,7 +55,7 @@ Fluid tags (e.g. so tools or mob behavior recognize it) are your responsibility,
 
 If your fluid needs something `ModFluidProperties` doesn't expose today (e.g. `canHydrate`, `motionScale`, a custom sound beyond `fillSound`/`emptySound` on `SimpleFlowingFluid.Properties`, or non-standard flow behavior), you have two options:
 
-- **Extend `ModFluidProperties`** if it's something reusable across more than one fluid (recommended — keeps the pattern consistent).
+- `ModFluidProperties` is `final`, so it cannot be extended. The extensible class is `SimpleFlowingFluid` (abstract); extend it if you need behavior beyond the supplied properties.
 - **Extend `SimpleFlowingFluid`** directly (instead of using it as-is) if you need to override a `FlowingFluid` method that `Properties` doesn't cover — the class is designed for this, see its overridable `protected` methods.
 
 You don't need to touch `FabricFluidRegistryHelper`/`NeoForgeFluidRegistryHelper` for this: they still handle registration, you're only changing *what* gets registered.

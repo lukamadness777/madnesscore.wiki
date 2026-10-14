@@ -24,7 +24,7 @@ Respuestas verificadas directamente contra el código actual. Donde no se pudo c
 ## Otras limitaciones observadas (no pedidas explícitamente, pero relevantes)
 
 - **No hay una API pública de registro de slots en código** (ver primera fila) — esto es probablemente la limitación más importante para un addon que quiera generar slots dinámicamente por lógica de mod (ej. "un slot nuevo por cada nivel de una skill"). Hoy eso solo se puede lograr indirectamente creciendo el `amount` de un slot ya existente vía modificadores de atributo, no creando un `SlotType` nuevo en runtime.
-- **El `slotId` de `SlotGroup` solo tiene un significado especial para los 4 valores de armadura vanilla** (5/6/7/8) combinados con `mirror_vanilla_equipment: true`; para cualquier otro grupo, es solo un número sin efecto funcional confirmado.
+- **El `slotId` de `SlotGroup` también puede anclar el grupo a la posición de un slot existente del menú** cuando contiene un índice válido distinto de `-1`. Los valores 5/6/7/8, combinados con `mirror_vanilla_equipment: true`, además permiten el espejo de los cuatro slots de armadura vanilla.
 - **La sincronización de contenido es por componente completo**, no por slot individual (ver [Networking](Slot-System-Networking)).
 - **`canEquipFromUse` en `Slottable` no tiene ningún llamador encontrado** en el código auditado — existe la API pero no está conectada a ningún flujo real todavía. `UNVERIFIED`/posible resto de un mecanismo incompleto.
 

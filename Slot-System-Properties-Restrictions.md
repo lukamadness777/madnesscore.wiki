@@ -22,8 +22,9 @@ Predicados ya registrados por MadnessCore:
 | `madnesscore:all` | Siempre `true`. |
 | `madnesscore:none` | Siempre `false`. |
 | `madnesscore:tag` | `true` si el `ItemStack` tiene el tag `#<namespace>:<group>/<name>` (calculado a partir del `SlotType` del slot) o el tag `#<namespace>:all`; si no, devuelve `null` (no decide, deja pasar a otros predicados de la lista). |
+| `madnesscore:glider` | Devuelve `true` si el ítem puede usarse para planear (`ElytraSlots.isGlider`); si no, devuelve `null`. |
 
-Estos tres son los tags que un item debe tener para calificar cuando el slot usa el predicado por defecto `madnesscore:tag` — por ejemplo, para que un ítem entre en `head/hat`, necesita el tag `#madnesscore:head/hat` (o `#madnesscore:all`).
+Estos cuatro predicados ya registrados cubren distintos usos; para calificar con el predicado por defecto `madnesscore:tag`, un ítem debe tener el tag correspondiente — por ejemplo, para que entre en `head/hat`, necesita `#madnesscore:head/hat` (o `#madnesscore:all`).
 
 Los tres tipos de conjunto de predicados por `SlotType` son independientes:
 

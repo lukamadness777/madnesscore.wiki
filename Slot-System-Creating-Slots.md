@@ -18,7 +18,7 @@ Archivo: `data/<namespace>/slots/<grupo>/group.json`
 | Campo | Tipo | Default | Notas |
 |---|---|---|---|
 | `slot_id` | int | `-1` | Solo tiene efecto especial si vale `5`, `6`, `7` u `8` **y** algún slot del grupo tiene `mirror_vanilla_equipment: true` (mapea a `HEAD`/`CHEST`/`LEGS`/`FEET` vanilla). Para grupos propios sin espejo vanilla, puede quedar en su default o cualquier valor propio — no se verificó ningún otro uso del valor. |
-| `order` | int | `0` | Orden de despliegue del grupo en la UI (ver [Client/Server](Slot-System-Client-Server) — el ordenamiento en pantalla lo resuelve el propio addon/UI, MadnessCore solo expone el número). |
+| `order` | int | `0` | Orden de despliegue del grupo en la UI; MadnessCore ordena los grupos por este valor al construir el menú. |
 
 Ejemplo real del propio MadnessCore (`slots/offhand/group.json`):
 
@@ -56,6 +56,7 @@ Archivo: `data/<namespace>/slots/<grupo>/<nombre_slot>.json`
 | `tooltip_predicates` | array de IDs de predicado | `["madnesscore:all"]` | Qué predicados deciden si se muestra el ítem en el tooltip de "acepta esto". |
 | `drop_rule` | string (`KEEP`/`DROP`/`DESTROY`/`DEFAULT`) | `"DEFAULT"` | Ver [Known Limitations](Slot-System-Known-Limitations) y `DropRule`. |
 | `mirror_vanilla_equipment` | boolean | `false` | Ver sección de espejo vanilla más abajo. |
+| `menu_last` | boolean | `false` | Si `true`, los slots de este tipo se insertan al final del rango de slots del menú, aunque mantienen la posición visual calculada para el grupo. |
 | `replace` | boolean | `false` | Si `true`, el JSON reemplaza (en vez de fusionar/mergear) el estado acumulado de ese slot cuando hay varios datapacks aportando al mismo archivo. |
 
 Sobre los predicados por defecto: si dejás `validator_predicates` vacío, MadnessCore usa `madnesscore:tag`, que exige que el ítem tenga el tag `#<namespace>:<group>/<name>` (o `#<namespace>:all`) — ver [Slot Properties / Restrictions](Slot-System-Properties-Restrictions).

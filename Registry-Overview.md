@@ -20,7 +20,7 @@ As an addon/mod developer building on MadnessCore, **you only ever touch point 3
 
 ### The `Supplier<T>` pattern
 
-Every registration method returns a `Supplier<T>`, never `T` directly:
+Almost every registration method returns a `Supplier<T>`. The exceptions are `registerArmorMaterial`, which returns `Holder<ArmorMaterial>`, and fluid registration, which returns `FluidEntry<SimpleFlowingFluid>`.
 
 ```java
 public static final Supplier<Item> MY_ITEM = ModItems.register("my_item", () -> new Item(new Item.Properties()));

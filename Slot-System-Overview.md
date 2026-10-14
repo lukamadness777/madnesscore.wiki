@@ -26,7 +26,7 @@ Reemplaza lo que en otros mods conocerías como "trinket slots" o "accessory slo
 
 ### Diferencia entre slot ID, slot type y slot group — ¿existen realmente?
 
-- **`SlotGroup`** existe y tiene un **`slotId` entero** (no confundir con "índice del `ItemStack`"). Este `slotId` **no es arbitrario**: para los 4 grupos de armadura vanilla, `slotId` 5/6/7/8 se usa por `VanillaEquipmentMirror` para mapear ese grupo al `EquipmentSlot` vanilla correspondiente (`HEAD`, `CHEST`, `LEGS`, `FEET`). Fuera de ese mapeo específico, el valor no tiene otro uso constatado en el código.
+- **`SlotGroup`** existe y tiene un **`slotId` entero** (no confundir con "índice del `ItemStack`"). Para los 4 grupos de armadura vanilla, `slotId` 5/6/7/8 se usa por `VanillaEquipmentMirror` para mapear el grupo al `EquipmentSlot` correspondiente (`HEAD`, `CHEST`, `LEGS`, `FEET`). Además, al construir el menú, cualquier `slotId` válido distinto de `-1` puede anclar el grupo a la posición de un slot existente del menú.
 - **`SlotType`** es lo que normalmente llamarías "un slot" (ej. `head/hat`). Su identificador textual es `getId()` → `"<group>/<name>"`.
 - No existe un concepto separado de "slot ID" numérico por slot individual — el índice dentro de un `SlotType` (cuando `amount > 1`) es simplemente un `int index` de `SlotInventory`, combinado en `SlotReference`.
 
